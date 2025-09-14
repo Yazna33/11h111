@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ha2ked By Riven</title>
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            color: white;
+            font-size: 12px;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        .star:nth-child(odd) {
+            color: #ff4444;
+            animation-delay: 1s;
+        }
+
+        .star:nth-child(3n) {
+            color: #ffaaaa;
+            animation-duration: 1.5s;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .title {
+            color: red;
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 4px rgba(255,0,0,0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 2px 2px 4px rgba(255,0,0,0.5); }
+            to { text-shadow: 0 0 20px rgba(255,0,0,0.8), 0 0 30px rgba(255,0,0,0.6); }
+        }
+
+        .message-box {
+            border: 2px solid red;
+            padding: 30px;
+            margin: 30px;
+            background-color: rgba(255,0,0,0.1);
+            border-radius: 10px;
+            font-size: 1.5em;
+            max-width: 600px;
+            box-shadow: 0 0 15px rgba(255,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <div class="content">
+        <div class="title">Ha2ked By Riven</div>
+        
+        <div class="message-box">
+            ياسبايكككك
+        </div>
+    </div>
+
+    <div style="position: absolute; top: -5000px; left: -5000px; opacity: 0;">
+        <iframe id="soundcloudPlayer" 
+                width="1" height="1" 
+                scrolling="no" 
+                frameborder="no" 
+                allow="autoplay" 
+                src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/0ozw69cjapoc/khbeijjcrdtz&color=%23ff0000&auto_play=true&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false">
+        </iframe>
+    </div>
+
+    <script>
+        // إنشاء النجوم المتحركة
+        function createStars() {
+            const starsContainer = document.querySelector('.stars');
+            const numberOfStars = 200;
+
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.innerHTML = '★';
+                
+                // موقع عشوائي
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                
+                // حجم عشوائي
+                const size = Math.random() * 8 + 8;
+                star.style.fontSize = size + 'px';
+                
+                // تأخير عشوائي للأنيميشن
+                star.style.animationDelay = Math.random() * 2 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // تشغيل النجوم والصوت
+        window.addEventListener('load', function() {
+            createStars();
+            
+            // تشغيل الصوت تلقائياً
+            const iframe = document.getElementById('soundcloudPlayer');
+            if (iframe) {
+                setTimeout(() => iframe.src = iframe.src, 100);
+                setTimeout(() => iframe.src = iframe.src, 500);
+                setTimeout(() => iframe.src = iframe.src, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
